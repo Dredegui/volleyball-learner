@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dkhqh26cdjbkq"]
+
+[ext_resource type="Script" uid="uid://b45e4768lpt1r" path="res://scripts/main.gd" id="1_main"]
+
+[node name="VolleyballTrainer" type="Node3D" unique_id=399447807]
+script = ExtResource("1_main")
+
