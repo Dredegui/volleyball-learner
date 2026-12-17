@@ -1,0 +1,8 @@
+# Godot editor cache and imported assets
+.godot/
+
+# Exported builds
+/export.cfg
+/export_presets.cfg
+/build/
+
