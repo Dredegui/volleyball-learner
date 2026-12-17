@@ -1,7 +1,220 @@
-[gd_scene format=3 uid="uid://dkhqh26cdjbkq"]
+[gd_scene format=3 uid="uid://dpq1oipjwhn7y"]
 
 [ext_resource type="Script" uid="uid://b45e4768lpt1r" path="res://scripts/main.gd" id="1_main"]
 
-[node name="VolleyballTrainer" type="Node3D" unique_id=399447807]
+[sub_resource type="Environment" id="Environment_court"]
+background_mode = 1
+background_color = Color(0.055, 0.075, 0.09, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.82, 0.88, 0.9, 1)
+ambient_light_energy = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.15, 0.235, 0.216, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Box_ground"]
+size = Vector3(32, 0.3, 28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_court"]
+albedo_color = Color(0.843, 0.545, 0.322, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Box_court"]
+size = Vector3(9, 0.08, 18)
+
+[sub_resource type="StandardMaterial3D" id="Mat_court_far"]
+albedo_color = Color(0.788, 0.482, 0.282, 1)
+
+[sub_resource type="BoxMesh" id="Box_far"]
+size = Vector3(9, 0.025, 9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_line"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_net"]
+transparency = 1
+albedo_color = Color(0.9, 0.95, 0.92, 0.3)
+
+[sub_resource type="BoxMesh" id="Box_net_vertical"]
+size = Vector3(0.025, 1, 0.035)
+
+[sub_resource type="BoxMesh" id="Box_net_horizontal"]
+size = Vector3(9.35, 0.025, 0.035)
+
+[sub_resource type="BoxMesh" id="Box_tape"]
+size = Vector3(9.55, 0.12, 0.14)
+
+[node name="VolleyballTrainer" type="Node3D" unique_id=752033654]
 script = ExtResource("1_main")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1738900698]
+environment = SubResource("Environment_court")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=614200294]
+transform = Transform3D(0.87758255, 0.37554693, -0.2980157, 0, 0.62161, 0.7833269, 0.47942555, -0.687434, 0.54551405, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=259077839]
+transform = Transform3D(1, 0, 0, 0, 0.9130889, 0.40776044, 0, -0.40776044, 0.9130889, 0, 10, 22)
+current = true
+fov = 55.0
+
+[node name="CourtEnvironment" type="Node3D" parent="." unique_id=122958940]
+
+[node name="Ground" type="MeshInstance3D" parent="CourtEnvironment" unique_id=369319346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008284092, -0.18000004, -0.001180172)
+material_override = SubResource("Mat_ground")
+mesh = SubResource("Box_ground")
+
+[node name="Court" type="MeshInstance3D" parent="CourtEnvironment" unique_id=1373900268]
+material_override = SubResource("Mat_court")
+mesh = SubResource("Box_court")
+
+[node name="FarCourtTint" type="MeshInstance3D" parent="CourtEnvironment" unique_id=1170686817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -4.5)
+material_override = SubResource("Mat_court_far")
+mesh = SubResource("Box_far")
+
+[node name="CourtLines" type="Node3D" parent="CourtEnvironment" unique_id=2087244004]
+
+[node name="BackBoundary" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=233180924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, -9)
+size = Vector3(9, 0.07, 0.07)
+material = SubResource("Mat_line")
+
+[node name="FrontBoundary" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=147595211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 9)
+size = Vector3(9, 0.07, 0.07)
+material = SubResource("Mat_line")
+
+[node name="CenterLine" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=119834355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+size = Vector3(9, 0.07, 0.07)
+material = SubResource("Mat_line")
+
+[node name="LeftBoundary" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=305322795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.09, 0)
+size = Vector3(0.07, 0.07, 18)
+material = SubResource("Mat_line")
+
+[node name="RightBoundary" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=2105952498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.09, 0)
+size = Vector3(0.07, 0.07, 18)
+material = SubResource("Mat_line")
+
+[node name="NearAttackLine" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=205103963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)
+size = Vector3(9, 0.045, 0.045)
+material = SubResource("Mat_line")
+
+[node name="FarAttackLine" type="CSGBox3D" parent="CourtEnvironment/CourtLines" unique_id=1263085284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -3)
+size = Vector3(9, 0.045, 0.045)
+material = SubResource("Mat_line")
+
+[node name="Net" type="Node3D" parent="CourtEnvironment" unique_id=1769632814]
+
+[node name="NetVertical0" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=344874865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6672764, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical1" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1883028213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3372762, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1626958684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9972763, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical3" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1107993436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6672763, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical4" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=2113238412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6727237, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical5" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1230301055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0027237, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical6" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1545418604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3427236, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical7" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=610672395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.672724, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetHorizontal2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=2020958485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetHorizontal3" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=567008616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetHorizontal4" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1880610532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetTape" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=741487271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, 0)
+material_override = SubResource("Mat_line")
+mesh = SubResource("Box_tape")
+
+[node name="PositionLabels" type="Node3D" parent="CourtEnvironment" unique_id=1740229364]
+
+[node name="Position4" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=1303619503]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 0.12, 2.1)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "4"
+font_size = 48
+
+[node name="Position3" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=2047979268]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.12, 2.1)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "3"
+font_size = 48
+
+[node name="Position2" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=766475817]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3, 0.12, 2.1)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "2"
+font_size = 48
+
+[node name="Position5" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=1756592513]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 0.12, 7)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "5"
+font_size = 48
+
+[node name="Position6" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=968953915]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.12, 7)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "6"
+font_size = 48
+
+[node name="Position1" type="Label3D" parent="CourtEnvironment/PositionLabels" unique_id=1601307356]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 3, 0.12, 7)
+pixel_size = 0.01
+modulate = Color(1, 0.95, 0.82, 1)
+text = "1"
+font_size = 48

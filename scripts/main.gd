@@ -8,51 +8,12 @@ const PLAYER_RADIUS := 0.38
 var players: Array[Dictionary] = []
 var selected_player := -1
 var status_label: Label
-var camera: Camera3D
+@onready var camera: Camera3D = $Camera3D
 
 func _ready() -> void:
-	_build_world()
 	_build_ui()
 	_create_team()
 	_update_status("Drag your six players. Check rotation order before the serve.")
-
-func _build_world() -> void:
-	var world_env := WorldEnvironment.new()
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color("#101820")
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color("#d5e5e8")
-	env.ambient_light_energy = 0.75
-	world_env.environment = env
-	add_child(world_env)
-
-	camera = Camera3D.new()
-	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
-	camera.size = 10.0
-	camera.position = Vector3(0, 10.0, 22.0)
-	add_child(camera)
-	camera.look_at(Vector3(0, 0, 0), Vector3.UP)
-	camera.current = true
-
-	_add_box("Ground", Vector3(0, -0.18, 0), Vector3(32, 0.3, 28), Color("#263c37"))
-	_add_box("Court", Vector3(0, 0, 0), Vector3(COURT_W, 0.08, COURT_D), Color("#d78b52"))
-	_add_box("NearSide", Vector3(0, 0.045, 4.5), Vector3(COURT_W, 0.025, 9), Color("#d9945b"))
-	_add_box("FarSide", Vector3(0, 0.047, -4.5), Vector3(COURT_W, 0.025, 9), Color("#c97b48"))
-	_add_line(Vector3(-COURT_W/2, 0.09, -COURT_D/2), Vector3(COURT_W/2, 0.09, -COURT_D/2), 0.07, Color.WHITE)
-	_add_line(Vector3(-COURT_W/2, 0.09, COURT_D/2), Vector3(COURT_W/2, 0.09, COURT_D/2), 0.07, Color.WHITE)
-	_add_line(Vector3(-COURT_W/2, 0.09, 0), Vector3(COURT_W/2, 0.09, 0), 0.07, Color.WHITE)
-	_add_line(Vector3(-COURT_W/2, 0.09, -COURT_D/2), Vector3(-COURT_W/2, 0.09, COURT_D/2), 0.07, Color.WHITE)
-	_add_line(Vector3(COURT_W/2, 0.09, -COURT_D/2), Vector3(COURT_W/2, 0.09, COURT_D/2), 0.07, Color.WHITE)
-	_add_line(Vector3(-COURT_W/2, 0.10, -3), Vector3(COURT_W/2, 0.10, -3), 0.045, Color("#fff0c8"))
-	_add_line(Vector3(-COURT_W/2, 0.10, 3), Vector3(COURT_W/2, 0.10, 3), 0.045, Color("#fff0c8"))
-	_add_net()
-	_add_text_3d("OPPONENT / STAND-INS", Vector3(0, 0.12, -9.8), 30, Color("#cbd6d1"))
-	_add_text_3d("YOUR TEAM", Vector3(0, 0.12, 9.8), 30, Color("#f2d3ac"))
-	# Position numbers are in the standard court diagram: 4-3-2 at the net, 5-6-1 at the back.
-	var spots := {4: Vector3(-3.0,0.12,2.1), 3: Vector3(0,0.12,2.1), 2: Vector3(3.0,0.12,2.1), 5: Vector3(-3.0,0.12,7.0), 6: Vector3(0,0.12,7.0), 1: Vector3(3.0,0.12,7.0)}
-	for slot in spots:
-		_add_text_3d(str(slot), spots[slot], 36, Color("#fff4dd"))
 
 func _create_team() -> void:
 	# Initial legal rotation: front 4-3-2, back 5-6-1. Player 1 is the setter in this prototype.
@@ -189,52 +150,8 @@ func _reset_positions() -> void:
 func _update_status(message: String) -> void:
 	status_label.text = message
 
-func _add_box(label: String, pos: Vector3, size: Vector3, color: Color) -> void:
-	var box := MeshInstance3D.new()
-	box.name = label
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	box.mesh = mesh
-	box.position = pos
-	box.material_override = _material(color)
-	add_child(box)
-
-func _add_line(a: Vector3, b: Vector3, width: float, color: Color) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(width, 0.025, a.distance_to(b))
-	var line := MeshInstance3D.new()
-	line.mesh = mesh
-	line.position = (a + b) / 2.0
-	line.rotation.y = atan2(b.x - a.x, b.z - a.z)
-	line.material_override = _material(color)
-	add_child(line)
-
-func _add_net() -> void:
-	# Open grid keeps the far court visible through the net.
-	var net_color := Color("#e7eee9", 0.34)
-	var net_width := COURT_W + 0.35
-	for i in range(19):
-		var x := -net_width / 2.0 + i * net_width / 18.0
-		_add_box("NetVertical_%02d" % i, Vector3(x, 1.12, 0), Vector3(0.025, 1.78, 0.035), net_color)
-	for i in range(10):
-		var y := 0.28 + i * 0.18
-		_add_box("NetHorizontal_%02d" % i, Vector3(0, y, 0), Vector3(net_width, 0.025, 0.035), net_color)
-	_add_box("NetTape", Vector3(0, 2.06, 0), Vector3(net_width + 0.2, 0.12, 0.14), Color("#f4f4eb"))
-	for x in [-net_width / 2.0, net_width / 2.0]:
-		_add_box("NetPost", Vector3(x, 1.12, 0), Vector3(0.12, 2.25, 0.12), Color("#d5ded8"))
-
-func _add_text_3d(text: String, pos: Vector3, size: int, color: Color) -> void:
-	var label := Label3D.new()
-	label.text = text
-	label.position = pos
-	label.font_size = size
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.modulate = color
-	add_child(label)
-
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color
 	material.roughness = 0.9
 	return material
-
