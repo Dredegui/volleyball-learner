@@ -8,6 +8,8 @@ const PLAYER_RADIUS := 0.38
 var players: Array[Dictionary] = []
 var selected_player := -1
 var status_label: Label
+var setter_start := 1
+var setter_button: Button
 @onready var camera: Camera3D = $Camera3D
 
 func _ready() -> void:
@@ -16,14 +18,21 @@ func _ready() -> void:
 	_update_status("Drag your six players. Check rotation order before the serve.")
 
 func _create_team() -> void:
-	# Initial legal rotation: front 4-3-2, back 5-6-1. Player 1 is the setter in this prototype.
-	var starts := [Vector3(-3,0,2.1), Vector3(0,0,2.1), Vector3(3,0,2.1), Vector3(-3,0,7), Vector3(0,0,7), Vector3(3,0,7)]
-	var roles := ["Outside", "Middle", "Setter", "Outside", "Libero", "Opposite"]
+	# Slot-number order. From the learner's side, front row is 4-3-2 and back row is 5-6-1.
+	var starts := [
+		Vector3(3, 0, 7),       # Position 1: back-right
+		Vector3(3, 0, 2.1),     # Position 2: front-right
+		Vector3(0, 0, 2.1),     # Position 3: front-center
+		Vector3(-3, 0, 2.1),    # Position 4: front-left
+		Vector3(-3, 0, 7),      # Position 5: back-left
+		Vector3(0, 0, 7)        # Position 6: back-center
+	]
+	var roles := _roles_for_setter_start(setter_start)
 	for i in range(6):
-		var node := _make_player(i + 1, Color("#38c8b0"), roles[i], false)
+		var node := _make_player(i + 1, Color("#38c8b0"), roles[i + 1], false)
 		add_child(node)
 		node.position = starts[i]
-		players.append({"node": node, "slot": i + 1, "role": roles[i], "opponent": false})
+		players.append({"node": node, "slot": i + 1, "role": roles[i + 1], "opponent": false})
 	for i in range(6):
 		var node := _make_player(i + 1, Color("#61717b"), "", true)
 		add_child(node)
@@ -42,6 +51,7 @@ func _make_player(number: int, color: Color, role: String, opponent: bool) -> No
 	body.material_override = _material(color)
 	root.add_child(body)
 	var label := Label3D.new()
+	label.name = "PlayerLabel"
 	label.text = ("·" if opponent else str(number) + "\n" + role)
 	label.font_size = 30 if not opponent else 22
 	label.position.y = 1.75
@@ -61,12 +71,10 @@ func _build_ui() -> void:
 	box.add_theme_constant_override("separation", 8)
 	panel.add_child(box)
 	var heading := Label.new()
+	heading.name = "TrainerHeader"
 	heading.text = "VOLLEYBALL TRAINER"
 	heading.add_theme_font_size_override("font_size", 22)
 	box.add_child(heading)
-	var hint := Label.new()
-	hint.text = "Drag a teal player to move them.\nThe other side is stationary for now."
-	box.add_child(hint)
 	var check := Button.new()
 	check.text = "Check rotation rules"
 	check.pressed.connect(_check_rules)
@@ -75,14 +83,16 @@ func _build_ui() -> void:
 	reset.text = "Reset starting positions"
 	reset.pressed.connect(_reset_positions)
 	box.add_child(reset)
+	setter_button = Button.new()
+	setter_button.pressed.connect(_toggle_setter_start)
+	box.add_child(setter_button)
 	status_label = Label.new()
-	status_label.text = "Ready"
+	status_label.text = ""
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(status_label)
-	var footer := Label.new()
-	footer.text = "Prototype • Rule check is an initial teaching aid"
-	footer.add_theme_font_size_override("font_size", 12)
-	box.add_child(footer)
+	_update_setter_button()
+	box.add_theme_constant_override("separation", 10)
+	panel.custom_minimum_size = Vector2(260, 0)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -122,8 +132,9 @@ func _check_rules() -> void:
 	# Compare each player's foot point. At serve contact, each back-row player must be
 	# behind their corresponding front-row player; left-right order is also checked.
 	var p := {}
-	for i in range(6):
-		p[i + 1] = players[i].node.position
+	for player in players:
+		if not player.opponent:
+			p[player.slot] = player.node.position
 	var errors: Array[String] = []
 	for pair in [[1,2], [6,3], [5,4]]:
 		var back: Vector3 = p[pair[0]]
@@ -142,10 +153,52 @@ func _check_rules() -> void:
 		_update_status("Position fault:\n• " + "\n• ".join(errors))
 
 func _reset_positions() -> void:
-	var starts := [Vector3(-3,0,2.1), Vector3(0,0,2.1), Vector3(3,0,2.1), Vector3(-3,0,7), Vector3(0,0,7), Vector3(3,0,7)]
+	var starts := [
+		Vector3(3, 0, 7), Vector3(3, 0, 2.1), Vector3(0, 0, 2.1),
+		Vector3(-3, 0, 2.1), Vector3(-3, 0, 7), Vector3(0, 0, 7)
+	]
 	for i in range(6):
 		players[i].node.position = starts[i]
-	_update_status("Starting positions restored.")
+	_update_status("")
+	_apply_roles()
+
+func _toggle_setter_start() -> void:
+	setter_start = 2 if setter_start == 1 else 1
+	_apply_roles()
+	_update_setter_button()
+	_update_status("")
+
+func _update_setter_button() -> void:
+	setter_button.text = "Setter starts: Position %d" % setter_start
+
+func _roles_for_setter_start(start_slot: int) -> Dictionary:
+	if start_slot == 1:
+		return {
+			1: "Setter",
+			2: "Outside",
+			3: "Middle",
+			4: "Opposite",
+			5: "Outside",
+			6: "Libero"
+		}
+	# Rotate the complete role order one slot when the setter moves from 1 to 2.
+	return {
+		1: "Libero",
+		2: "Setter",
+		3: "Outside",
+		4: "Middle",
+		5: "Opposite",
+		6: "Outside"
+	}
+
+func _apply_roles() -> void:
+	var roles := _roles_for_setter_start(setter_start)
+	for player in players:
+		if player.opponent:
+			continue
+		player.role = roles[player.slot]
+		var label: Label3D = player.node.get_node("PlayerLabel")
+		label.text = "%d\n%s" % [player.slot, player.role]
 
 func _update_status(message: String) -> void:
 	status_label.text = message
