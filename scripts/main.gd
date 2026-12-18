@@ -53,8 +53,8 @@ func _make_player(number: int, color: Color, role: String, opponent: bool) -> No
 	root.add_child(body)
 	var label := Label3D.new()
 	label.name = "PlayerLabel"
-	label.text = ("·" if opponent else str(number) + "\n" + role)
-	label.font_size = 30 if not opponent else 22
+	label.text = ("·" if opponent else role)
+	label.font_size = 60 if not opponent else 30
 	label.position.y = 1.75
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.modulate = Color("#ffffff")
@@ -66,32 +66,49 @@ func _build_ui() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(18, 18)
-	panel.custom_minimum_size = Vector2(310, 0)
+	panel.custom_minimum_size = Vector2(320, 0)
+	panel.add_theme_stylebox_override("panel", _ui_panel_style())
 	layer.add_child(panel)
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 8)
+	box.add_theme_constant_override("separation", 10)
 	panel.add_child(box)
 	var heading := Label.new()
 	heading.name = "TrainerHeader"
 	heading.text = "VOLLEYBALL TRAINER"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_color_override("font_color", Color("#d9fff6"))
 	box.add_child(heading)
+	var divider := HSeparator.new()
+	divider.add_theme_color_override("separator", Color("#42635f"))
+	box.add_child(divider)
 	var check := Button.new()
 	check.text = "Check rotation rules"
+	check.custom_minimum_size.y = 42
+	_style_button(check, true)
 	check.pressed.connect(_check_rules)
 	box.add_child(check)
 	var reset := Button.new()
 	reset.text = "Reset starting positions"
+	reset.custom_minimum_size.y = 38
+	_style_button(reset, false)
 	reset.pressed.connect(_reset_positions)
 	box.add_child(reset)
 	var setter_row := HBoxContainer.new()
 	box.add_child(setter_row)
 	var previous_button := Button.new()
 	previous_button.text = "◀"
+	previous_button.custom_minimum_size = Vector2(42, 38)
+	_style_button(previous_button, false)
 	previous_button.pressed.connect(_step_setter_start.bind(-1))
 	setter_row.add_child(previous_button)
 	setter_selector = OptionButton.new()
 	setter_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	setter_selector.custom_minimum_size.y = 38
+	setter_selector.add_theme_font_size_override("font_size", 15)
+	setter_selector.add_theme_color_override("font_color", Color("#e8f5f2"))
+	setter_selector.add_theme_stylebox_override("normal", _button_style(Color("#253b3c"), Color("#506d6c")))
+	setter_selector.add_theme_stylebox_override("hover", _button_style(Color("#304a4b"), Color("#76a7a0")))
 	for position_number in range(1, 7):
 		setter_selector.add_item("Setter in position %d" % position_number, position_number)
 	setter_selector.select(setter_start - 1)
@@ -99,14 +116,55 @@ func _build_ui() -> void:
 	setter_row.add_child(setter_selector)
 	var next_button := Button.new()
 	next_button.text = "▶"
+	next_button.custom_minimum_size = Vector2(42, 38)
+	_style_button(next_button, false)
 	next_button.pressed.connect(_step_setter_start.bind(1))
 	setter_row.add_child(next_button)
 	status_label = Label.new()
 	status_label.text = ""
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.add_theme_color_override("font_color", Color("#d7e9e5"))
+	status_label.add_theme_font_size_override("font_size", 14)
 	box.add_child(status_label)
-	box.add_theme_constant_override("separation", 10)
-	panel.custom_minimum_size = Vector2(260, 0)
+	panel.custom_minimum_size = Vector2(320, 0)
+
+func _ui_panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#132326", 0.94)
+	style.border_color = Color("#355653")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 16
+	style.content_margin_right = 16
+	style.content_margin_top = 14
+	style.content_margin_bottom = 14
+	style.shadow_color = Color(0, 0, 0, 0.16)
+	style.shadow_size = 4
+	style.shadow_offset = Vector2(0, 2)
+	return style
+
+func _button_style(background: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = background
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(7)
+	style.content_margin_left = 10
+	style.content_margin_right = 10
+	style.content_margin_top = 6
+	style.content_margin_bottom = 6
+	return style
+
+func _style_button(button: Button, primary: bool) -> void:
+	var base := Color("#17695e") if primary else Color("#253b3c")
+	var edge := Color("#54b8a2") if primary else Color("#506d6c")
+	button.add_theme_font_size_override("font_size", 15)
+	button.add_theme_color_override("font_color", Color("#f1fffb"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_stylebox_override("normal", _button_style(base, edge))
+	button.add_theme_stylebox_override("hover", _button_style(base.lightened(0.13), edge.lightened(0.15)))
+	button.add_theme_stylebox_override("pressed", _button_style(base.darkened(0.12), edge))
+	button.add_theme_stylebox_override("focus", _button_style(base, edge.lightened(0.25)))
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -203,7 +261,7 @@ func _apply_roles() -> void:
 			continue
 		player.role = roles[player.slot]
 		var label: Label3D = player.node.get_node("PlayerLabel")
-		label.text = "%d\n%s" % [player.slot, player.role]
+		label.text = player.role
 
 func _update_status(message: String) -> void:
 	status_label.text = message
