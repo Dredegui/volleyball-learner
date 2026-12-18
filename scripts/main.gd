@@ -212,17 +212,23 @@ func _check_rules() -> void:
 		var back: Vector3 = p[pair[0]]
 		var front: Vector3 = p[pair[1]]
 		if back.z < front.z - 0.03:
-			errors.append("Position %d is in front of position %d." % [pair[0], pair[1]])
+			errors.append("%s must stay behind %s." % [_role_description(pair[0]), _role_description(pair[1])])
 	# Court's left side has smaller X. For positions 4-3-2 and 5-6-1, enforce lateral order.
 	for trio in [[4,3,2], [5,6,1]]:
 		if p[trio[0]].x > p[trio[1]].x + 0.03:
-			errors.append("Position %d must be left of position %d." % [trio[0], trio[1]])
+			errors.append("%s must be left of %s." % [_role_description(trio[0]), _role_description(trio[1])])
 		if p[trio[1]].x > p[trio[2]].x + 0.03:
-			errors.append("Position %d must be left of position %d." % [trio[1], trio[2]])
+			errors.append("%s must be left of %s." % [_role_description(trio[1]), _role_description(trio[2])])
 	if errors.is_empty():
 		_update_status("Legal starting order. Players may move after the serve.")
 	else:
 		_update_status("Position fault:\n• " + "\n• ".join(errors))
+
+func _role_description(slot: int) -> String:
+	for player in players:
+		if not player.opponent and player.slot == slot:
+			return "%s (%d)" % [player.role, slot]
+	return "position %d" % slot
 
 func _reset_positions() -> void:
 	var starts := [
@@ -265,6 +271,10 @@ func _apply_roles() -> void:
 
 func _update_status(message: String) -> void:
 	status_label.text = message
+	status_label.add_theme_color_override(
+		"font_color",
+		Color("#ff6b6b") if message.begins_with("Position fault") else Color("#d7e9e5")
+	)
 
 func _material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
