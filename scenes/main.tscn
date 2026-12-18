@@ -44,6 +44,9 @@ size = Vector3(9.35, 0.025, 0.035)
 [sub_resource type="BoxMesh" id="Box_tape"]
 size = Vector3(9.55, 0.12, 0.14)
 
+[sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
+size = Vector3(0.05, 2.069, 0.05)
+
 [node name="VolleyballTrainer" type="Node3D" unique_id=752033654]
 script = ExtResource("1_main")
 
@@ -125,8 +128,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3372762, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
+[node name="NetVertical8" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1989060322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7116318, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical9" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=605504408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.986809, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
 [node name="NetVertical2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1626958684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9972763, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical10" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1942884992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.349765, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
@@ -135,8 +153,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6672763, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
+[node name="NetVertical11" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=635816625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0087329745, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
 [node name="NetVertical4" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=2113238412]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6727237, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical12" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1062842408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3327811, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
@@ -145,8 +173,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0027237, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
+[node name="NetVertical13" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=799556997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6397119, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
 [node name="NetVertical6" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1545418604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3427236, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical14" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=743561213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0058937, 1.4916389, 0)
 material_override = SubResource("Mat_net")
 mesh = SubResource("Box_net_vertical")
 
@@ -174,6 +212,14 @@ mesh = SubResource("Box_net_horizontal")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, 0)
 material_override = SubResource("Mat_line")
 mesh = SubResource("Box_tape")
+
+[node name="NetPost" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1640839610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6821017, 1.0012522, 0)
+mesh = SubResource("BoxMesh_o5qli")
+
+[node name="NetPost2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=398284928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6777825, 1.0082227, 0)
+mesh = SubResource("BoxMesh_o5qli")
 
 [node name="PositionLabels" type="Node3D" parent="CourtEnvironment" unique_id=1740229364]
 
