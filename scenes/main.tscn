@@ -46,6 +46,10 @@ size = Vector3(0.025, 1, 0.035)
 [sub_resource type="BoxMesh" id="Box_net_horizontal"]
 size = Vector3(9.35, 0.025, 0.035)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
+transparency = 1
+albedo_color = Color(0.62109375, 0.62109375, 0.62109375, 1)
+
 [sub_resource type="StandardMaterial3D" id="Mat_net"]
 transparency = 1
 albedo_color = Color(0.51953125, 0.51953125, 0.51953125, 0.39215687)
@@ -250,7 +254,7 @@ mesh = SubResource("Box_net_horizontal")
 
 [node name="NetHorizontal2" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetHorizontal" unique_id=2020958485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
-material_override = SubResource("Mat_net")
+material_override = SubResource("StandardMaterial3D_o5qli")
 mesh = SubResource("Box_net_horizontal")
 
 [node name="NetHorizontal3" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetHorizontal" unique_id=567008616]

@@ -54,10 +54,14 @@ func _make_player(number: int, color: Color, role: String, opponent: bool) -> No
 	var label := Label3D.new()
 	label.name = "PlayerLabel"
 	label.text = ("·" if opponent else role)
-	label.font_size = 60 if not opponent else 30
+	label.font_size = 70 if not opponent else 30
 	label.position.y = 1.75
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.modulate = Color("#ffffff")
+	label.outline_size = 30
+	label.outline_modulate = Color("000000ff")
+
+
 	root.add_child(label)
 	return root
 
