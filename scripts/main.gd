@@ -4,12 +4,13 @@ const COURT_W := 9.0
 const COURT_D := 18.0
 const HALF_D := 9.0
 const PLAYER_RADIUS := 0.38
+const BASE_ROLE_ORDER := ["Setter", "Outside", "Middle", "Opposite", "Outside", "Libero"]
 
 var players: Array[Dictionary] = []
 var selected_player := -1
 var status_label: Label
 var setter_start := 1
-var setter_button: Button
+var setter_selector: OptionButton
 @onready var camera: Camera3D = $Camera3D
 
 func _ready() -> void:
@@ -83,14 +84,27 @@ func _build_ui() -> void:
 	reset.text = "Reset starting positions"
 	reset.pressed.connect(_reset_positions)
 	box.add_child(reset)
-	setter_button = Button.new()
-	setter_button.pressed.connect(_toggle_setter_start)
-	box.add_child(setter_button)
+	var setter_row := HBoxContainer.new()
+	box.add_child(setter_row)
+	var previous_button := Button.new()
+	previous_button.text = "◀"
+	previous_button.pressed.connect(_step_setter_start.bind(-1))
+	setter_row.add_child(previous_button)
+	setter_selector = OptionButton.new()
+	setter_selector.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for position_number in range(1, 7):
+		setter_selector.add_item("Setter in position %d" % position_number, position_number)
+	setter_selector.select(setter_start - 1)
+	setter_selector.item_selected.connect(_on_setter_position_selected)
+	setter_row.add_child(setter_selector)
+	var next_button := Button.new()
+	next_button.text = "▶"
+	next_button.pressed.connect(_step_setter_start.bind(1))
+	setter_row.add_child(next_button)
 	status_label = Label.new()
 	status_label.text = ""
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(status_label)
-	_update_setter_button()
 	box.add_theme_constant_override("separation", 10)
 	panel.custom_minimum_size = Vector2(260, 0)
 
@@ -162,34 +176,25 @@ func _reset_positions() -> void:
 	_update_status("")
 	_apply_roles()
 
-func _toggle_setter_start() -> void:
-	setter_start = 2 if setter_start == 1 else 1
+func _on_setter_position_selected(index: int) -> void:
+	setter_start = index + 1
 	_apply_roles()
-	_update_setter_button()
 	_update_status("")
 
-func _update_setter_button() -> void:
-	setter_button.text = "Setter starts: Position %d" % setter_start
+func _step_setter_start(step: int) -> void:
+	setter_start = posmod(setter_start - 1 + step, 6) + 1
+	setter_selector.select(setter_start - 1)
+	_apply_roles()
+	_update_status("")
 
 func _roles_for_setter_start(start_slot: int) -> Dictionary:
-	if start_slot == 1:
-		return {
-			1: "Setter",
-			2: "Outside",
-			3: "Middle",
-			4: "Opposite",
-			5: "Outside",
-			6: "Libero"
-		}
-	# Rotate the complete role order one slot when the setter moves from 1 to 2.
-	return {
-		1: "Libero",
-		2: "Setter",
-		3: "Outside",
-		4: "Middle",
-		5: "Opposite",
-		6: "Outside"
-	}
+	# Treat the six roles as a cyclic lineup. The selected setter slot anchors the
+	# base order there; roles before it wrap around to the end of the sequence.
+	var result := {}
+	for slot in range(1, 7):
+		var role_index := posmod(slot - start_slot, BASE_ROLE_ORDER.size())
+		result[slot] = BASE_ROLE_ORDER[role_index]
+	return result
 
 func _apply_roles() -> void:
 	var roles := _roles_for_setter_start(setter_start)
