@@ -31,9 +31,14 @@ size = Vector3(9, 0.025, 9)
 
 [sub_resource type="StandardMaterial3D" id="Mat_line"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_net"]
-transparency = 1
-albedo_color = Color(0.9, 0.95, 0.92, 0.3)
+[sub_resource type="BoxMesh" id="Box_tape"]
+size = Vector3(9.55, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
+size = Vector3(0.05, 2.069, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_net_shadow"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="Box_net_vertical"]
 size = Vector3(0.025, 1, 0.035)
@@ -41,11 +46,9 @@ size = Vector3(0.025, 1, 0.035)
 [sub_resource type="BoxMesh" id="Box_net_horizontal"]
 size = Vector3(9.35, 0.025, 0.035)
 
-[sub_resource type="BoxMesh" id="Box_tape"]
-size = Vector3(9.55, 0.12, 0.14)
-
-[sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
-size = Vector3(0.05, 2.069, 0.05)
+[sub_resource type="StandardMaterial3D" id="Mat_net"]
+transparency = 1
+albedo_color = Color(0.51953125, 0.51953125, 0.51953125, 0.39215687)
 
 [node name="VolleyballTrainer" type="Node3D" unique_id=752033654]
 script = ExtResource("1_main")
@@ -118,96 +121,6 @@ material = SubResource("Mat_line")
 
 [node name="Net" type="Node3D" parent="CourtEnvironment" unique_id=1769632814]
 
-[node name="NetVertical0" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=344874865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6672764, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical1" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1883028213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3372762, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical8" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1989060322]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7116318, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical9" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=605504408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.986809, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1626958684]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9972763, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical10" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1942884992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.349765, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical3" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1107993436]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6672763, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical11" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=635816625]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0087329745, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical4" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=2113238412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6727237, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical12" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1062842408]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3327811, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical5" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1230301055]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0027237, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical13" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=799556997]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6397119, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical6" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1545418604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3427236, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical14" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=743561213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0058937, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetVertical7" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=610672395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.672724, 1.4916389, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_vertical")
-
-[node name="NetHorizontal2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=2020958485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_horizontal")
-
-[node name="NetHorizontal3" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=567008616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_horizontal")
-
-[node name="NetHorizontal4" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=1880610532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
-material_override = SubResource("Mat_net")
-mesh = SubResource("Box_net_horizontal")
-
 [node name="NetTape" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=741487271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, 0)
 material_override = SubResource("Mat_line")
@@ -220,6 +133,212 @@ mesh = SubResource("BoxMesh_o5qli")
 [node name="NetPost2" type="MeshInstance3D" parent="CourtEnvironment/Net" unique_id=398284928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6777825, 1.0082227, 0)
 mesh = SubResource("BoxMesh_o5qli")
+
+[node name="NetShadowCasters" type="Node3D" parent="CourtEnvironment/Net" unique_id=1477804167]
+
+[node name="ShadowVertical0" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=998097996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6672764, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical1" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1231885782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3372762, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical2" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=2111423704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7116318, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical3" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1651186353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.986809, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical4" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1229531925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9972763, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical5" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=450737538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.349765, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical6" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=928726252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6672763, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical7" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1859886648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0087329745, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical8" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1312279463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6727237, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical9" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1385826458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3327811, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical10" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1407118335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0027237, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical11" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=720020454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6397119, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical12" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=106899162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3427236, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical13" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=1657760091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0058937, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowVertical14" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=876575235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.672724, 1.4916389, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_vertical")
+
+[node name="ShadowHorizontal2" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=2054025491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_horizontal")
+
+[node name="ShadowHorizontal3" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=659681439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_horizontal")
+
+[node name="ShadowHorizontal4" type="MeshInstance3D" parent="CourtEnvironment/Net/NetShadowCasters" unique_id=2069438945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("Mat_net_shadow")
+cast_shadow = 3
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetGrid" type="Node3D" parent="CourtEnvironment/Net" unique_id=1404119588]
+
+[node name="NetHorizontal" type="Node3D" parent="CourtEnvironment/Net/NetGrid" unique_id=2061551831]
+
+[node name="NetHorizontal2" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetHorizontal" unique_id=2020958485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetHorizontal3" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetHorizontal" unique_id=567008616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetHorizontal4" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetHorizontal" unique_id=1880610532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.74, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_horizontal")
+
+[node name="NetVertical" type="Node3D" parent="CourtEnvironment/Net/NetGrid" unique_id=59069297]
+
+[node name="NetVertical0" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=344874865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6672764, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical1" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1883028213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3372762, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical8" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1989060322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7116318, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical9" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=605504408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.986809, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical2" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1626958684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9972763, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical10" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1942884992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.349765, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical3" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1107993436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6672763, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical11" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=635816625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0087329745, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical4" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=2113238412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6727237, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical12" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1062842408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3327811, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical5" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1230301055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0027237, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical13" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=799556997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6397119, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical6" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=1545418604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3427236, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical14" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=743561213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0058937, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
+
+[node name="NetVertical7" type="MeshInstance3D" parent="CourtEnvironment/Net/NetGrid/NetVertical" unique_id=610672395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.672724, 1.4916389, 0)
+material_override = SubResource("Mat_net")
+mesh = SubResource("Box_net_vertical")
 
 [node name="PositionLabels" type="Node3D" parent="CourtEnvironment" unique_id=1740229364]
 
